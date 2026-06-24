@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+:root {
+  --bg:           #080b0f;
+  --bg-surface:   #0d1117;
+  --bg-card:      #111820;
+  --bg-elevated:  #161e29;
+  --border:       #1c2a3a;
+  --border-bright:#243447;
+  --green:        #00ff88;
+  --green-dim:    #00cc6a;
+  --green-pale:   rgba(0,255,136,0.08);
+  --cyan:         #00d4ff;
+  --cyan-dim:     #00aacc;
+  --cyan-pale:    rgba(0,212,255,0.08);
+  --yellow:       #ffd666;
+  --red:          #ff5f57;
+  --text:         #e6edf3;
+  --text-mid:     #8b949e;
+  --text-muted:   #484f58;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection { background: var(--green); color: #000; }
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border-bright); border-radius: 3px; }
+
+/* Scanline effect */
+body::after {
+  content: '';
+  position: fixed; inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,255,136,0.012) 2px,
+    rgba(0,255,136,0.012) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.font-mono { font-family: 'JetBrains Mono', monospace; }
+
+/* Green glow */
+.glow-green { box-shadow: 0 0 20px rgba(0,255,136,0.3), 0 0 60px rgba(0,255,136,0.1); }
+.glow-cyan  { box-shadow: 0 0 20px rgba(0,212,255,0.3), 0 0 60px rgba(0,212,255,0.1); }
+
+/* Terminal cursor blink */
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+.cursor { display:inline-block; width:8px; height:16px; background:var(--green); animation:blink 1s infinite; vertical-align:middle; margin-left:2px; }
+
+/* Code syntax colors */
+.tok-key    { color: var(--cyan); }
+.tok-str    { color: var(--yellow); }
+.tok-num    { color: var(--green); }
+.tok-cmt    { color: var(--text-muted); font-style: italic; }
+.tok-fn     { color: #d2a8ff; }
+.tok-punct  { color: var(--text-mid); }
